@@ -1,0 +1,12 @@
+{
+  "name": "language-test",
+  "version": "1.0.0",
+  "description": "Bilingual RU/UZ language proficiency test for interviews, with Claude-powered grammar checking. Zero dependencies.",
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

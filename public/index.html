@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Языковой тест · Til testi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3f0e8;--surface:#ffffff;--ink:#1b1d23;--muted:#6b6f78;--line:#e4ded2;
+    --accent:#126e63;--accent-soft:#dceee9;--ru:#1d4ed8;--uz:#b45309;
+    --good:#15803d;--bad:#b91c1c;
+    --shadow:0 1px 2px rgba(27,29,35,.04),0 8px 24px -12px rgba(27,29,35,.18);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);
+    font-family:"Golos Text",system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  body{min-height:100vh;background-image:radial-gradient(circle at 12% -5%,#fbfaf6 0,transparent 55%),radial-gradient(circle at 92% 0,#eef4f2 0,transparent 45%)}
+  h1,h2,h3,.disp{font-family:"Manrope",sans-serif;letter-spacing:-.02em}
+  .wrap{max-width:560px;margin:0 auto;padding:22px 18px 64px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:"Manrope";font-weight:800;font-size:17px}
+  .logo{width:30px;height:30px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;box-shadow:var(--shadow)}
+  .gear{width:38px;height:38px;border:1px solid var(--line);background:var(--surface);border-radius:10px;display:grid;place-items:center;cursor:pointer;font-size:17px;color:var(--muted)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+  .card + .card{margin-top:16px}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .lead{font-size:15px;color:var(--muted);margin:8px 0 0}
+  h1.title{font-size:26px;font-weight:800;margin:6px 0 0;line-height:1.15}
+  .progress{display:flex;gap:6px;margin:0 0 20px}
+  .pdot{height:5px;flex:1;border-radius:99px;background:var(--line);transition:.3s}
+  .pdot.on{background:var(--accent)}
+  label.fl{display:block;font-weight:600;font-size:14px;margin:0 0 7px}
+  input.t,textarea.t,select.t{width:100%;border:1.5px solid var(--line);background:#fcfbf8;border-radius:12px;padding:13px 14px;font:inherit;color:var(--ink);outline:none;transition:.15s}
+  input.t:focus,textarea.t:focus,select.t:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 4px var(--accent-soft)}
+  textarea.t{min-height:150px;resize:vertical;line-height:1.55}
+  .langtag{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:13px;padding:5px 11px;border-radius:99px;margin-bottom:14px}
+  .langtag.ru{background:#e7edfd;color:var(--ru)} .langtag.uz{background:#fdf0dd;color:var(--uz)}
+  .q{font-size:17px;font-weight:600;line-height:1.4;margin:0 0 16px}
+  .row{display:flex;gap:10px;margin-top:18px}
+  .btn{appearance:none;border:none;cursor:pointer;font:inherit;font-weight:700;border-radius:12px;padding:14px 18px;transition:.15s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--accent);color:#fff;flex:1}
+  .btn.primary:disabled{background:#9fb8b3;cursor:not-allowed}
+  .btn.ghost{background:#f1ede4;color:var(--ink)}
+  .btn.full{width:100%}
+  .btn.sm{padding:9px 13px;font-size:13px;border-radius:10px}
+  .hint{font-size:13px;color:var(--muted);margin-top:8px}
+  .counter{font-size:12px;color:var(--muted);text-align:right;margin-top:6px}
+  .center{text-align:center}
+  .checkmark{width:62px;height:62px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin:4px auto 14px;font-size:30px}
+  .tabs{display:flex;gap:6px;background:#ece7dc;padding:5px;border-radius:13px;margin-bottom:16px}
+  .tab{flex:1;text-align:center;padding:10px;border-radius:9px;font-weight:600;font-size:14px;cursor:pointer;color:var(--muted)}
+  .tab.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+  .sub{background:#fcfbf8;border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:12px}
+  .sub .name{font-weight:700;font-size:16px}
+  .sub .meta{font-size:12px;color:var(--muted);margin-top:2px}
+  .ans{font-size:14px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-top:8px;white-space:pre-wrap;word-break:break-word}
+  .ans .alabel{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;display:block;margin-bottom:4px}
+  .ans.ru .alabel{color:var(--ru)} .ans.uz .alabel{color:var(--uz)}
+  .scores{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .pill{font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px;display:inline-flex;gap:6px;align-items:center}
+  .pill.g{background:#dcf2e2;color:var(--good)} .pill.b{background:#fbe2e2;color:var(--bad)} .pill.n{background:#eee9dd;color:var(--muted)}
+  .verdict{font-weight:800;font-size:13px;padding:6px 12px;border-radius:99px;display:inline-block}
+  .verdict.pass{background:#dcf2e2;color:var(--good)} .verdict.fail{background:#fbe2e2;color:var(--bad)}
+  .evalbox{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+  .elang{margin-bottom:14px}
+  .elang .ehead{font-weight:700;font-size:14px;margin-bottom:6px}
+  .esum{font-size:13px;color:var(--muted);margin-bottom:8px}
+  .err{font-size:13px;background:#fdf6ef;border:1px solid #f2e6d6;border-radius:9px;padding:9px 11px;margin-top:6px}
+  .err .line b{color:var(--bad);text-decoration:line-through;text-decoration-color:#e0a0a0} .err .line i{color:var(--good);font-style:normal;font-weight:600}
+  .err .etype{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--uz);margin-left:4px}
+  .err .exp{font-size:12.5px;color:var(--muted);margin-top:4px}
+  .corr{font-size:13.5px;background:#eef7f4;border:1px solid #cfe7e0;border-radius:9px;padding:10px 12px;margin-top:8px;white-space:pre-wrap}
+  .corr .alabel{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:4px}
+  .empty{text-align:center;color:var(--muted);padding:30px 10px;font-size:14px}
+  .small{font-size:12.5px;color:var(--muted)}
+  .field{margin-bottom:15px}
+  .spinner{width:15px;height:15px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;display:inline-block}
+  .spinner.dark{border-color:rgba(27,29,35,.25);border-top-color:var(--ink)}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .danger{color:var(--bad)}
+  .stat{display:flex;gap:10px;margin-bottom:14px}
+  .stat .box{flex:1;background:#fcfbf8;border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+  .stat .box .n{font-family:"Manrope";font-weight:800;font-size:22px}
+  .stat .box .l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .toolbar{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+  .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+  table.sum{width:100%;border-collapse:collapse;font-size:13.5px;min-width:480px}
+  table.sum th{text-align:left;font-family:"Manrope";font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+  table.sum td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+  table.sum tr:last-child td{border-bottom:none}
+  table.sum td.nm{font-weight:600;line-height:1.25}
+  .sc{font-weight:700;font-family:"Manrope"} .sc.g{color:var(--good)} .sc.b{color:var(--bad)} .sc.n{color:var(--muted);font-weight:500}
+  .vbadge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap}
+  .vbadge.pass{background:#dcf2e2;color:var(--good)} .vbadge.fail{background:#fbe2e2;color:var(--bad)} .vbadge.none{background:#eee9dd;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand"><div class="logo">Я</div><span>Языковой&nbsp;тест</span></div>
+    <div class="gear" id="gearBtn" title="Панель оценщика">⚙</div>
+  </div>
+  <div id="app"></div>
+</div>
+
+<script>
+const $ = (s,r=document)=>r.querySelector(s);
+const app = $("#app");
+let CFG = {qRu:"",qUz:"",script:"both"};
+let THRESHOLD = 70;
+let ADMIN_PC = "";
+
+async function api(path, opts={}){
+  const r = await fetch(path, {headers:{"content-type":"application/json"}, ...opts});
+  const data = await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(data.error || ("HTTP "+r.status));
+  return data;
+}
+
+/* ===================== CANDIDATE ===================== */
+let cand = {step:0,name:"",position:"",answerRu:"",answerUz:""};
+function renderCandidate(){
+  if(cand.step===0) return candStart();
+  if(cand.step===1) return candRu();
+  if(cand.step===2) return candUz();
+  if(cand.step===3) return candDone();
+}
+function progress(a){ return `<div class="progress">${[1,2,3].map(i=>`<div class="pdot ${i<=a?'on':''}"></div>`).join("")}</div>`; }
+function candStart(){
+  app.innerHTML=`
+   <div class="card">
+     <div class="eyebrow">Собеседование · Suhbat</div>
+     <h1 class="title">Тест на знание языка</h1>
+     <p class="lead">Ответьте на 2 вопроса: первый — на&nbsp;русском, второй — на&nbsp;узбекском. Пишите грамотно и по существу.</p>
+     <div style="height:18px"></div>
+     <div class="field"><label class="fl">Имя и фамилия · Ism familiya</label>
+       <input class="t" id="cName" placeholder="Напр. Алишер Каримов" value="${esc(cand.name)}"></div>
+     <div class="field"><label class="fl">Должность <span class="small">(необязательно)</span></label>
+       <input class="t" id="cPos" placeholder="Напр. Оператор поддержки" value="${esc(cand.position)}"></div>
+     <button class="btn primary full" id="startBtn">Начать тест →</button>
+   </div>`;
+  $("#startBtn").onclick=()=>{
+    cand.name=$("#cName").value.trim(); cand.position=$("#cPos").value.trim();
+    if(!cand.name){ $("#cName").focus(); $("#cName").style.borderColor="var(--bad)"; return; }
+    cand.step=1; renderCandidate();
+  };
+}
+function candRu(){
+  app.innerHTML=progress(1)+`
+   <div class="card">
+     <span class="langtag ru">🇷🇺 Ответ на русском языке</span>
+     <p class="q">${esc(CFG.qRu)}</p>
+     <textarea class="t" id="aRu" placeholder="Напишите ваш ответ здесь...">${esc(cand.answerRu)}</textarea>
+     <div class="counter" id="cntRu"></div>
+     <div class="row"><button class="btn ghost" id="back">Назад</button><button class="btn primary" id="next">Далее →</button></div>
+   </div>`;
+  bindCount("aRu","cntRu");
+  $("#back").onclick=()=>{ cand.answerRu=$("#aRu").value; cand.step=0; renderCandidate(); };
+  $("#next").onclick=()=>{ cand.answerRu=$("#aRu").value.trim();
+    if(cand.answerRu.length<10){ $("#aRu").focus(); $("#aRu").style.borderColor="var(--bad)"; return; }
+    cand.step=2; renderCandidate(); };
+}
+function candUz(){
+  app.innerHTML=progress(2)+`
+   <div class="card">
+     <span class="langtag uz">🇺🇿 Javob o‘zbek tilida</span>
+     <p class="q">${esc(CFG.qUz)}</p>
+     <textarea class="t" id="aUz" placeholder="Javobingizni shu yerga yozing...">${esc(cand.answerUz)}</textarea>
+     <div class="counter" id="cntUz"></div>
+     <div class="row"><button class="btn ghost" id="back">Назад</button><button class="btn primary" id="sub">Отправить ✓</button></div>
+     <p class="small danger" id="subErr"></p>
+   </div>`;
+  bindCount("aUz","cntUz");
+  $("#back").onclick=()=>{ cand.answerUz=$("#aUz").value; cand.step=1; renderCandidate(); };
+  $("#sub").onclick=async()=>{
+    cand.answerUz=$("#aUz").value.trim();
+    if(cand.answerUz.length<10){ $("#aUz").focus(); $("#aUz").style.borderColor="var(--bad)"; return; }
+    const b=$("#sub"); b.disabled=true; b.innerHTML='<span class="spinner"></span> Отправка...';
+    try{
+      await api("/api/submit",{method:"POST",body:JSON.stringify({name:cand.name,position:cand.position,answerRu:cand.answerRu,answerUz:cand.answerUz})});
+      cand.step=3; renderCandidate();
+    }catch(e){ b.disabled=false; b.textContent="Отправить ✓"; $("#subErr").textContent="Не удалось отправить: "+e.message+". Попробуйте ещё раз."; }
+  };
+}
+function candDone(){
+  app.innerHTML=`
+   <div class="card center">
+     <div class="checkmark">✓</div>
+     <h1 class="title">Готово!</h1>
+     <p class="lead">Ваши ответы отправлены. Спасибо!<br>Javoblaringiz qabul qilindi. Rahmat!</p>
+     <div style="height:18px"></div>
+     <button class="btn primary full" id="again">Новый кандидат · Yangi nomzod</button>
+   </div>`;
+  $("#again").onclick=()=>{ cand={step:0,name:"",position:"",answerRu:"",answerUz:""}; renderCandidate(); };
+}
+function bindCount(ta,cnt){ const t=$("#"+ta),c=$("#"+cnt);
+  const u=()=>{const w=t.value.trim().split(/\s+/).filter(Boolean).length; c.textContent=t.value.trim()?w+" слов · "+t.value.length+" симв.":""; t.style.borderColor="";};
+  t.oninput=u; u();
+}
+
+/* ===================== ADMIN ===================== */
+let adminTab="subs";
+function renderGate(){
+  app.innerHTML=`
+   <div class="card">
+     <div class="eyebrow">Доступ ограничен</div>
+     <h1 class="title">Панель оценщика</h1>
+     <p class="lead">Введите код, чтобы видеть ответы и проверку.</p>
+     <div style="height:16px"></div>
+     <div class="field"><label class="fl">Код доступа</label><input class="t" id="pc" type="password" placeholder="••••"></div>
+     <button class="btn primary full" id="enter">Войти</button>
+     <button class="btn ghost full" style="margin-top:10px" id="toCand">← К тесту</button>
+     <p class="small" id="err" style="margin-top:10px"></p>
+   </div>`;
+  $("#enter").onclick=async()=>{
+    const code=$("#pc").value;
+    try{ await api("/api/results?passcode="+encodeURIComponent(code)); ADMIN_PC=code; renderAdmin(); }
+    catch(e){ $("#err").innerHTML='<span class="danger">Неверный код.</span>'; }
+  };
+  $("#pc").onkeydown=e=>{ if(e.key==="Enter") $("#enter").click(); };
+  $("#toCand").onclick=()=>{ mode="cand"; renderCandidate(); };
+}
+function renderAdmin(){
+  app.innerHTML=`
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+     <div class="eyebrow">Панель оценщика</div>
+     <button class="btn ghost sm" id="toTest">← К тесту</button>
+   </div>
+   <div class="tabs">
+     <div class="tab ${adminTab==='subs'?'on':''}" data-t="subs">Ответы</div>
+     <div class="tab ${adminTab==='sum'?'on':''}" data-t="sum">Сводка</div>
+     <div class="tab ${adminTab==='set'?'on':''}" data-t="set">Настройки</div>
+   </div>
+   <div id="body"></div>`;
+  $("#toTest").onclick=()=>{ mode="cand"; cand={step:0,name:"",position:"",answerRu:"",answerUz:""}; renderCandidate(); };
+  document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{adminTab=t.dataset.t; renderAdmin();});
+  ({subs:renderSubs,sum:renderSummary,set:renderSettings}[adminTab]||renderSubs)();
+}
+async function fetchSubs(){
+  const d=await api("/api/results?passcode="+encodeURIComponent(ADMIN_PC));
+  THRESHOLD=d.threshold||70; return d.submissions||[];
+}
+async function renderSubs(){
+  const body=$("#body"); body.innerHTML=`<div class="empty"><span class="spinner dark"></span> Загрузка...</div>`;
+  let subs; try{ subs=await fetchSubs(); }catch(e){ body.innerHTML=`<div class="empty danger">${esc(e.message)}</div>`; return; }
+  const ev=subs.filter(s=>s.evalRu&&s.evalUz), pass=ev.filter(isPass).length;
+  body.innerHTML=`
+    <div class="stat">
+      <div class="box"><div class="n">${subs.length}</div><div class="l">Всего</div></div>
+      <div class="box"><div class="n">${ev.length}</div><div class="l">Проверено</div></div>
+      <div class="box"><div class="n">${pass}</div><div class="l">Прошли</div></div>
+    </div>
+    <div class="toolbar">
+      <button class="btn ghost sm" id="evalAll">Проверить все</button>
+      <button class="btn ghost sm" id="exp">Экспорт CSV</button>
+      <button class="btn ghost sm" id="ref">Обновить</button>
+      <button class="btn ghost sm danger" id="clr">Очистить</button>
+    </div><div id="list"></div>`;
+  $("#ref").onclick=renderSubs;
+  $("#exp").onclick=()=>exportCSV(subs);
+  $("#clr").onclick=async()=>{ if(confirm("Удалить ВСЕ ответы безвозвратно?")){ await api("/api/clear",{method:"POST",body:JSON.stringify({passcode:ADMIN_PC})}); renderSubs(); } };
+  $("#evalAll").onclick=async()=>{ const b=$("#evalAll"); b.disabled=true; b.innerHTML='<span class="spinner dark"></span> Проверка...';
+    for(const s of subs){ if(!(s.evalRu&&s.evalUz)){ try{ await evalOne(s.id); }catch(e){} } } renderSubs(); };
+  const list=$("#list");
+  if(!subs.length){ list.innerHTML=`<div class="empty">Пока нет ответов.<br><span class="small">Кандидаты появятся здесь после отправки.</span></div>`; return; }
+  list.innerHTML=subs.map(subCard).join("");
+  subs.forEach(s=>{ const btn=document.getElementById("ev_"+cssid(s.id));
+    if(btn) btn.onclick=async()=>{ btn.disabled=true; btn.innerHTML='<span class="spinner dark"></span> Проверяю...';
+      try{ await evalOne(s.id); }catch(e){ alert("Ошибка проверки: "+e.message); } renderSubs(); }; });
+}
+async function evalOne(id){ await api("/api/evaluate",{method:"POST",body:JSON.stringify({id,passcode:ADMIN_PC})}); }
+
+function subCard(s){
+  const done=s.evalRu&&s.evalUz;
+  const v=done?(isPass(s)?'<span class="verdict pass">ПРОШЁЛ</span>':'<span class="verdict fail">НЕ ПРОШЁЛ</span>'):'';
+  return `<div class="sub">
+    <div style="display:flex;justify-content:space-between;align-items:start;gap:8px">
+      <div><div class="name">${esc(s.name)}</div><div class="meta">${s.position?esc(s.position)+" · ":""}${fmtTime(s.ts)}</div></div>${v}
+    </div>
+    <div class="ans ru"><span class="alabel">🇷🇺 Русский</span>${esc(s.answerRu)}</div>
+    <div class="ans uz"><span class="alabel">🇺🇿 O‘zbekcha</span>${esc(s.answerUz)}</div>
+    ${done?evalBlock(s):`<div style="margin-top:12px"><button class="btn primary sm full" id="ev_${cssid(s.id)}">Проверить ответы</button></div>`}
+  </div>`;
+}
+function evalBlock(s){
+  return `<div class="scores">${scorePill("RU",s.evalRu)}${scorePill("UZ",s.evalUz)}</div>
+    <div class="evalbox">${evalLang("Русский",s.evalRu)}${evalLang("O‘zbekcha",s.evalUz)}</div>`;
+}
+function scorePill(l,e){ if(!e) return "";
+  if(!e.is_target_language) return `<span class="pill b">${l}: не на языке</span>`;
+  return `<span class="pill ${e.score>=THRESHOLD?'g':'b'}">${l}: ${e.score}/100 · ${e.level||''}</span>`;
+}
+function evalLang(name,e){
+  if(!e) return "";
+  let h=`<div class="elang"><div class="ehead">${name}</div>`;
+  if(e.summary) h+=`<div class="esum">${esc(e.summary)}</div>`;
+  if(e.errors&&e.errors.length){
+    h+=e.errors.map(er=>`<div class="err">
+      <div class="line"><b>${esc(er.fragment||"")}</b> → <i>${esc(er.correction||"")}</i><span class="etype">${esc(er.type||"")}</span></div>
+      ${er.explanation?`<div class="exp">${esc(er.explanation)}</div>`:""}
+    </div>`).join("");
+  } else if(e.is_target_language){
+    h+=`<div class="small" style="color:var(--good)">Ошибок не найдено.</div>`;
+  }
+  if(e.corrected) h+=`<div class="corr"><span class="alabel">Правильный вариант</span>${esc(e.corrected)}</div>`;
+  h+=`</div>`; return h;
+}
+function isPass(s){ return s.evalRu&&s.evalUz&&s.evalRu.is_target_language&&s.evalUz.is_target_language&&s.evalRu.score>=THRESHOLD&&s.evalUz.score>=THRESHOLD; }
+
+async function renderSummary(){
+  const body=$("#body"); body.innerHTML=`<div class="empty"><span class="spinner dark"></span> Загрузка...</div>`;
+  let subs; try{ subs=await fetchSubs(); }catch(e){ body.innerHTML=`<div class="empty danger">${esc(e.message)}</div>`; return; }
+  const ev=subs.filter(s=>s.evalRu&&s.evalUz), pass=ev.filter(isPass).length;
+  body.innerHTML=`
+    <div class="stat">
+      <div class="box"><div class="n">${subs.length}</div><div class="l">Всего</div></div>
+      <div class="box"><div class="n">${ev.length}</div><div class="l">Проверено</div></div>
+      <div class="box"><div class="n">${pass}</div><div class="l">Прошли</div></div>
+    </div>
+    <div class="toolbar">
+      <button class="btn ghost sm" id="evalAll2">Проверить все</button>
+      <button class="btn ghost sm" id="exp2">Экспорт CSV</button>
+      <button class="btn ghost sm" id="ref2">Обновить</button>
+    </div>`+(subs.length?`
+    <div class="tblwrap"><table class="sum">
+      <thead><tr><th>#</th><th>Кандидат</th><th>RU</th><th>UZ</th><th>Итог</th><th>Время</th></tr></thead>
+      <tbody>${subs.map((s,i)=>sumRow(s,i+1)).join("")}</tbody></table></div>
+    <p class="small" style="margin-top:10px">Проходной балл: ${THRESHOLD}/100 по каждому языку. «✕» — ответ не на нужном языке.</p>`
+    :`<div class="empty">Пока нет ответов.</div>`);
+  $("#ref2").onclick=renderSummary;
+  $("#exp2").onclick=()=>exportCSV(subs);
+  $("#evalAll2").onclick=async()=>{ const b=$("#evalAll2"); b.disabled=true; b.innerHTML='<span class="spinner dark"></span> Проверка...';
+    for(const s of subs){ if(!(s.evalRu&&s.evalUz)){ try{ await evalOne(s.id); }catch(e){} } } renderSummary(); };
+}
+function sumRow(s,n){
+  const cell=e=> !e?'<span class="sc n">—</span>':(!e.is_target_language?'<span class="sc b">0 ✕</span>':`<span class="sc ${e.score>=THRESHOLD?'g':'b'}">${e.score}</span>`);
+  const v=(s.evalRu&&s.evalUz)?(isPass(s)?'<span class="vbadge pass">Прошёл</span>':'<span class="vbadge fail">Не прошёл</span>'):'<span class="vbadge none">—</span>';
+  return `<tr><td>${n}</td><td class="nm">${esc(s.name)}${s.position?'<br><span class="small">'+esc(s.position)+'</span>':''}</td><td>${cell(s.evalRu)}</td><td>${cell(s.evalUz)}</td><td>${v}</td><td class="small" style="white-space:nowrap">${fmtTime(s.ts)}</td></tr>`;
+}
+
+async function renderSettings(){
+  const body=$("#body");
+  let cfg; try{ cfg=await api("/api/config"); }catch(e){ cfg=CFG; }
+  body.innerHTML=`
+   <div class="card">
+     <div class="field"><label class="fl">Вопрос на русском (ответ на русском)</label>
+       <textarea class="t" id="sRu" style="min-height:90px">${esc(cfg.qRu)}</textarea></div>
+     <div class="field"><label class="fl">Вопрос на узбекском (ответ на узбекском)</label>
+       <textarea class="t" id="sUz" style="min-height:90px">${esc(cfg.qUz)}</textarea></div>
+     <div class="field"><label class="fl">Узбекский алфавит ответа</label>
+       <select class="t" id="sScript">
+         <option value="both"${cfg.script==='both'?' selected':''}>Любой (латиница или кириллица)</option>
+         <option value="latin"${cfg.script==='latin'?' selected':''}>Только латиница (lotin)</option>
+         <option value="cyrillic"${cfg.script==='cyrillic'?' selected':''}>Только кириллица (кирилл)</option>
+       </select></div>
+     <div class="field"><label class="fl">Проходной балл (из 100): <b id="thV">${THRESHOLD}</b></label>
+       <input class="t" id="sTh" type="range" min="40" max="95" step="5" value="${THRESHOLD}"></div>
+     <button class="btn primary full" id="save">Сохранить настройки</button>
+     <p class="small" id="msg" style="margin-top:10px"></p>
+   </div>`;
+  $("#sTh").oninput=e=>$("#thV").textContent=e.target.value;
+  $("#save").onclick=async()=>{
+    try{
+      const d=await api("/api/config",{method:"POST",body:JSON.stringify({
+        passcode:ADMIN_PC, qRu:$("#sRu").value.trim(), qUz:$("#sUz").value.trim(),
+        script:$("#sScript").value, threshold:Number($("#sTh").value)
+      })});
+      CFG=d.config; THRESHOLD=d.config.threshold;
+      $("#msg").innerHTML='<span style="color:var(--good)">✓ Сохранено. Кандидаты увидят новые вопросы.</span>';
+    }catch(e){ $("#msg").innerHTML='<span class="danger">Ошибка: '+esc(e.message)+'</span>'; }
+  };
+}
+
+function exportCSV(subs){
+  const head=["Имя","Должность","Время","Ответ RU","Балл RU","Уровень RU","Ответ UZ","Балл UZ","Уровень UZ","Итог"];
+  const rows=subs.map(s=>[s.name,s.position||"",fmtTime(s.ts),s.answerRu,s.evalRu?s.evalRu.score:"",s.evalRu?s.evalRu.level:"",
+    s.answerUz,s.evalUz?s.evalUz.score:"",s.evalUz?s.evalUz.level:"",(s.evalRu&&s.evalUz)?(isPass(s)?"Прошёл":"Не прошёл"):"Не проверено"]);
+  const csv="\uFEFF"+[head,...rows].map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  a.download="rezultaty_"+new Date().toISOString().slice(0,10)+".csv"; a.click();
+}
+function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function cssid(s){ return String(s).replace(/[^a-z0-9]/gi,"_"); }
+function fmtTime(ts){ const d=new Date(ts); return d.toLocaleDateString("ru-RU")+" "+d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}); }
+
+let mode="cand";
+$("#gearBtn").onclick=()=>{ mode="admin"; ADMIN_PC?renderAdmin():renderGate(); };
+(async()=>{
+  try{ CFG=await api("/api/config"); }catch(e){}
+  renderCandidate();
+})();
+</script>
+</body>
+</html>
